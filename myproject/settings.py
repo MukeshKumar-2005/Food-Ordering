@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 EXTERNAl_APPS = [
    # 'accounts',
     'home',
+    'products'
     'vege'
 ]
 
