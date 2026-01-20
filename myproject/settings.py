@@ -25,6 +25,8 @@ SECRET_KEY = 'django-insecure-)p(n3w$hj!(u-9_h9n(p_^%pl&k*m$oyc5dtty0lqh&d4ng6*8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+
+
 ALLOWED_HOSTS = []
 #AUTH_USER_MODEL = 'accounts.CustomUser'
 
