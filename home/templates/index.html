@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block start%}
+    <div class="container mt-5">
+        <h1 style="text-align: center;">This is the sent email</h1>
+
+       <a href="{% url 'send_email' %}" class="btn btn-success ">Send email</a>
+    </div>
+        <h1 style="text-align: center;">This is the index page</h1>
+
+        <a href="/contact/">contact</a>
+        |
+        <a href="/about/">about</a>
+        <a href="/send_email/">Send Email</a>
+
+        <table class="container">
+            <tr>
+                <th>Sr. no</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Can vote</th>
+            </tr>
+            {% for people in peoples %}
+            <tr>
+                <td>{{forloop.counter}}
+                    {{text|truncatechars:10}}
+                </td>
+                <td>{{people.name}}</td>
+                <td>{{people.age}}</td>
+
+                <td {% if people.age <= 18 %} style="background-color:red" {% endif %}>
+                    {% if people.age > 18 %}
+                    👍
+                    {% else %}
+                    👎
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor  %}
+        </table>
+        <p style="text-align: center;">{{text|truncatechars:130}}</p>
+        <p style="text-align: center;">
+            {% if "carrot" in veg %}
+               yes carrot is availabe
+            {% else %}
+              No carrot is available
+            {% endif %}
+        </p>
+        <p style="text-align: center;">Hope you are enjoying this tutorial and learning this course step by step.</p>
+
+
+{% endblock %}
